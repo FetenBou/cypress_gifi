@@ -1,0 +1,19 @@
+import ConnexionPage from '../Pages/ConnexionPage';
+import SearchPage from '../Pages/SearchPage';
+import FavoritesPage from '../Pages/FavoritesPage';
+
+
+describe('Search', () => {
+
+it('Add product to favorite', () => {
+     ConnexionPage.login(
+          Cypress.env('USERMAIL'),
+          Cypress.env('PASSWORD')
+        );
+    ConnexionPage.openLoginPage();
+    SearchPage.search('vase');
+    SearchPage.sortBycolorBeige();
+    SearchPage.sortByPriceRange(60);
+     FavoritesPage.AddToFavorite();
+  });
+});

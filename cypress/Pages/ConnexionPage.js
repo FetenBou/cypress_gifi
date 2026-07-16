@@ -1,26 +1,27 @@
 export class ConnexionPage {
   visit() {
     cy.visit('https://www.gifi.fr/');
+     cy.url().should('eq','https://www.gifi.fr/')
   }
 
   acceptCookies() {
-    cy.get('#didomi-notice-agree-button').click();
+    cy.get('#didomi-notice-agree-button').should('be.visible').click();
   }
 
   openLoginPage() {
-    cy.contains('Mon compte').click();
+    cy.contains('Mon compte').should('be.visible').click();
   }
 
   fillEmail(email) {
-    cy.get('input[name="email"]').type(email);
+    cy.get('input[name="email"]').should('be.visible').type(email);
   }
 
   fillPassword(password) {
-    cy.get('input[name="password"]').type(password, { log: false });
+    cy.get('input[name="password"]').should('be.visible').type(password, { log: false });
   }
 
   submit() {
-    cy.contains('Me connecter').click();
+    cy.contains('Me connecter').should('be.visible').click();
   }
 
   login(email, password) {

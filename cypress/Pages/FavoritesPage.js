@@ -1,7 +1,7 @@
 export class FavoritesPage {
    
     AddToFavorite(){
-        cy.get('.heart-path').first().click( {force: true});
+        cy.get('.heart-path').first().should('be.visible').click( {force: true});
     }
 
 }

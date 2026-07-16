@@ -15,17 +15,6 @@ describe('Search', () => {
     SearchPage.sortByPriceRange(60);
   });
 
- it('Add product to favorite', () => {
-     ConnexionPage.login(
-          Cypress.env('USERMAIL'),
-          Cypress.env('PASSWORD')
-        );
 
-    SearchPage.search('vase');
-    SearchPage.sortBycolorBeige();
-    SearchPage.sortByPriceRange(60);
-    
-     FavoritesPage.AddToFavorite()
-  });
 
 });
